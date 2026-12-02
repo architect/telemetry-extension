@@ -24,7 +24,7 @@ try {
       let publish = new PublishLayerVersionCommand({
         Content: { ZipFile },
         LayerName,
-        CompatibleRuntimes: [ 'nodejs20.x', 'nodejs22.x', 'nodejs24.x' ],
+        CompatibleRuntimes: [ 'nodejs20.x', 'nodejs22.x', 'nodejs24.x', 'nodejs26.x' ],
         Description: 'Real-time Lambda telemetry, by Architect (arc.codes)',
         LicenseInfo: 'Apache-2.0',
       })

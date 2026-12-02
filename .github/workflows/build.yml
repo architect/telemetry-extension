@@ -1,52 +1,51 @@
 name: Node CI
 
 # Push tests pushes; PR tests merges
-on: [ push, pull_request ]
+on: [push, pull_request]
 
 defaults:
   run:
     shell: bash
 
 jobs:
-
   # Test the build
   build:
     # Setup
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        node-version: [ 20.x, 22.x, 24.x ]
-        os: [ ubuntu-latest, macOS-latest ]
+        node-version: [20.x, 22.x, 24.x, 26.x]
+        os: [ubuntu-latest, macOS-latest]
 
     # Go
     steps:
-    - name: Check out repo
-      uses: actions/checkout@v4
+      - name: Check out repo
+        uses: actions/checkout@v7
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.node-version }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
 
-    - name: Env
-      run: |
-        echo "Event name: ${{ github.event_name }}"
-        echo "Git ref:    ${{ github.ref }}"
-        echo "GH actor:   ${{ github.actor }}"
-        echo "SHA:        ${{ github.sha }}"
-        VER=`node --version`; echo "Node ver:   $VER"
-        VER=`npm --version`; echo "npm ver:    $VER"
+      - name: Env
+        run: |
+          echo "Event name: ${{ github.event_name }}"
+          echo "Git ref:    ${{ github.ref }}"
+          echo "GH actor:   ${{ github.actor }}"
+          echo "SHA:        ${{ github.sha }}"
+          VER=`node --version`; echo "Node ver:   $VER"
+          VER=`npm --version`; echo "npm ver:    $VER"
 
-    - name: Install
-      run: npm install
+      - name: Install
+        run: npm install
 
-    - name: Build
-      run: npm run build
+      - name: Build
+        run: npm run build
 
-    - name: Test
-      run: npm test
-      env:
-        CI: true
+      - name: Test
+        run: npm test
+        env:
+          CI: true
 
   publish:
     # Setup
@@ -56,10 +55,10 @@ jobs:
     # Go
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*
 
